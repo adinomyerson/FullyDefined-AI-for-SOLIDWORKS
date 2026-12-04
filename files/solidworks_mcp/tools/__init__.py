@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ..core.loading import load_modules
 
-MODULES = ("connection", "documents", "units", "materials", "views", "export",
+MODULES = ("connection", "native_commands", "documents", "units", "materials", "views", "export",
            "sketches", "sketch_draw", "sketch_define", "selection", "features", "shapes", "patterns",
            "holes", "surfaces", "sheet_metal", "weldments", "editing", "equations", "measuring", "assembly", "mates",
            "appearance", "inspection", "drawings", "annotations", "guide")

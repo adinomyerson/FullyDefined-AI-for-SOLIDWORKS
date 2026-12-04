@@ -66,6 +66,7 @@ SAVING_TOOLS = {"save_document", "close_document", "create_drawing"}        # to
 READ_ONLY = {
     "connect_solidworks", "get_solidworks_info", "list_open_documents", "open_document", "copy_file",
     "list_materials", "solidworks_guide",
+    "list_solidworks_commands", "import_solidworks_shortcuts",
     "get_document_info", "list_custom_properties", "capture_view", "export_step", "export_stl", "export_pdf",
     "get_sketch_status", "list_sketch_entities", "clear_selection", "list_features", "list_dimensions",
     "list_faces", "list_edges", "select_edges", "select_faces", "get_sheet_metal_info", "measure_part",

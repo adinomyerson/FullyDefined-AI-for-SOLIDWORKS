@@ -23,6 +23,7 @@
 - A refused call changed nothing: read the message, fix the input, try again. Never repeat a call unchanged.
 - Lengths are in mm unless the user says otherwise; every length tool takes `unit`.
 - A call that hangs or reports busy means SolidWorks shows a dialog: ask the user to answer it in SolidWorks.
+- Native commands: when the user asks to open a SolidWorks command (for example, "open Fillet"), use `list_solidworks_commands` if the name or shortcut is unclear, then `run_solidworks_command`. It uses direct document API calls for Rebuild and Force Rebuild, and SolidWorks' `RunCommand` API for the curated interactive commands; it never simulates keyboard input or generates a macro. If the user specifies dimensions or geometry, prefer the existing parameterized FullyDefined tools (for example `fillet_edges`, `extrude_sketch`) so the operation is repeatable and measured. Factory shortcut defaults may differ from the user's settings; if needed, ask them to copy Tools > Customize > Keyboard > Copy List and pass that table to `import_solidworks_shortcuts`.
 - Select faces and edges by points. Face, edge and sketch-entity ids hold only until a change: list again first.
 - Do not open, change or close documents you did not create or were not asked to use.
 - Recipes, pitfalls, units, failed calls: `solidworks_guide` (no topic: the list) before multi-step builds or if unsure.
@@ -57,6 +58,14 @@
   `list_equations` and `measure_part` show where the work stands.
 - **There is no undo:** reverse with the matching tool (`delete_feature` with `delete_sketch` true, `set_dimension`
   back). A deleted feature does not come back; ask before deleting anything the user did not name.
+
+## Native commands and keyboard shortcuts
+
+Use `list_solidworks_commands` to discover the current curated command catalog, its aliases and active shortcut map. Use `run_solidworks_command` only when the user asks SolidWorks to open or run its native command. Rebuild and Force Rebuild use the document API; other catalog entries use `ISldWorks.IsCommandEnabled` followed by `ISldWorks.RunCommand`, with a fixed command-ID allowlist. The command's selection and document requirements still apply, and interactive PropertyManager commands may need the user to finish the UI operation.
+
+For requests that specify dimensions, edge selections, or geometry to create, use FullyDefined's existing modeling tools. They validate inputs, measure the resulting model, and handle recovery more carefully than an interactive command page.
+
+SolidWorks keyboard shortcuts are customizable. The command catalog includes only documented factory defaults; it does not guess the user's customization. To import the user's map, ask them to open **Tools > Customize > Keyboard**, select **Copy List**, and provide the copied Category / Command / Shortcut(s) table to `import_solidworks_shortcuts`. The imported map is stored in the user's SolidWorks MCP settings folder and is authoritative until cleared by importing an empty string.
 
 ## Before you start
 

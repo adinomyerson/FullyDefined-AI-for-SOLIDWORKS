@@ -10,7 +10,8 @@ import logging
 from . import settings
 from .results import Err, ToolError
 
-GROUPS = ["core", "sketch", "features", "sheetmetal", "assembly", "drawing", "export", "experimental"]
+GROUPS = ["core", "sketch", "features", "sheetmetal", "assembly", "drawing", "export", "native_commands",
+          "experimental"]
 ALWAYS_ON = {"core"}
 OFF_BY_DEFAULT = {"experimental"}
 

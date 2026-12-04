@@ -14,7 +14,7 @@
 
 ## Why FullyDefined
 
-- **121 tools.** Parts, sheet metal, weldments, assemblies, drawings and export, from a first sketch to a drawing with a bill of materials.
+- **124 tools.** Parts, sheet metal, weldments, assemblies, drawings, export and curated native SOLIDWORKS commands, from a first sketch to a drawing with a bill of materials.
 - **Tested on official problems.** Given only the drawing from SOLIDWORKS' own practice problems, the AI built 20 of 22 parts within 0.5% of the official answer. Both misses were sizes the drawing doesn't give, not a tool. All results are published.
 - **Measured, not guessed.** After each step the tools read the model back: volume, mass, distances, sketch status. If something is off, you see it.
 - **Real CAD.** Sketches are fully defined from your dimensions, and the feature tree is clean. You can edit everything afterwards.
@@ -29,6 +29,7 @@
 - **Assemblies:** add, move, fix, hide and replace components; add and edit mates; interference checks; exploded views.
 - **Drawings:** standard, section and detail views, dimensions, balloons, a bill of materials with your own columns, centrelines, title block and sheets.
 - **Files:** STEP, STL and PDF export, and custom properties.
+- **Native commands:** search the supported SOLIDWORKS command names and shortcuts, start commands such as Fillet or Boss-Extrude through the API, and import your customized Keyboard-tab shortcut list. Parameterized modeling requests still use FullyDefined's direct modeling tools.
 
 ## Install
 
